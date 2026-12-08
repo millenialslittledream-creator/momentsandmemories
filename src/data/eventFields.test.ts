@@ -1,45 +1,47 @@
 import { describe, expect, it } from 'vitest';
 import { eviteTemplates } from './eviteTemplates';
-import { getEditorFields, type EventField, type EventType } from './eventFields';
+import { eventTypes, getEditorFields, type EventType } from './eventFields';
 
-function requiredFieldNames(eventType: EventType, templateId?: string): Set<string> {
-  return new Set(
-    getEditorFields(eventType, templateId)
-      .filter((field: EventField) => field.required)
-      .map((field: EventField) => field.name),
-  );
-}
+const expectedNames: Record<EventType, string[]> = {
+  birthday: ['celebrantName', 'hostName', 'eventDate', 'eventTime', 'timezone', 'venue', 'guestCount', 'customMessage'],
+  marriage: ['brideName', 'groomName', 'eventDate', 'eventTime', 'timezone', 'venue', 'guestCount', 'customMessage'],
+  babyshower: ['celebrantName', 'babyGender', 'registryLink', 'hostName', 'eventDate', 'eventTime', 'timezone', 'venue', 'guestCount', 'customMessage'],
+  bridetobe: ['brideName', 'groomName', 'dressCode', 'rsvpName', 'eventDate', 'eventTime', 'timezone', 'venue', 'guestCount', 'customMessage'],
+  genderreveal: ['fatherName', 'motherName', 'hostName', 'eventDate', 'eventTime', 'timezone', 'venue', 'guestCount', 'customMessage'],
+  housewarming: ['homeownerName', 'hostName', 'eventDate', 'eventTime', 'timezone', 'venue', 'guestCount', 'customMessage'],
+  custom: ['eventName', 'hostName', 'eventDate', 'eventTime', 'timezone', 'venue', 'guestCount', 'customMessage'],
+};
 
-function hasRequiredIdentity(eventType: EventType, names: Set<string>): boolean {
-  if (eventType === 'marriage') return names.has('brideName') && names.has('groomName');
-  if (eventType === 'bridetobe') {
-    return names.has('celebrantName') || (names.has('brideName') && names.has('groomName'));
-  }
-  if (eventType === 'birthday' || eventType === 'babyshower') return names.has('celebrantName');
-  if (eventType === 'genderreveal') return names.has('motherName');
-  if (eventType === 'housewarming') return names.has('homeownerName');
-  return names.has('eventName');
-}
+describe('Browse Templates event questions', () => {
+  it.each(eventTypes.map(({ id }) => id))('collects the same complete %s fields for every design', (eventType) => {
+    const templates = eviteTemplates.filter((template) => template.eventType === eventType);
+    expect(templates.length).toBeGreaterThan(0);
 
-describe('evite identity fields', () => {
-  it('collects a required identity for every stock template', () => {
-    for (const template of eviteTemplates) {
-      const required = requiredFieldNames(template.eventType, template.id);
+    const fields = getEditorFields(eventType);
+    const names = fields.map((field) => field.name);
+    expect(names).toEqual(expectedNames[eventType]);
+    expect(new Set(names).size).toBe(names.length);
+
+    for (const template of templates) {
+      const printedKeys = template.layout?.fields.flatMap((field) => field.formKey ? [field.formKey] : []) ?? [];
       expect(
-        hasRequiredIdentity(template.eventType, required),
-        `${template.id} must collect the identity used by its public evite`,
-      ).toBe(true);
+        printedKeys.filter((key) => !names.includes(key)),
+        `${template.id} prints an answer the ${eventType} form does not collect`,
+      ).toEqual([]);
     }
   });
 
-  it('restores names for templates whose artwork does not print them', () => {
-    expect(requiredFieldNames('babyshower', 'baby-c1').has('celebrantName')).toBe(true);
-    expect(requiredFieldNames('babyshower', 'baby-c13').has('celebrantName')).toBe(true);
-    expect(requiredFieldNames('birthday', 'bday-c7').has('celebrantName')).toBe(true);
-    expect(requiredFieldNames('birthday', 'bday-c11').has('celebrantName')).toBe(true);
-  });
-
-  it('collects an event name when a stock design is repurposed for a custom event', () => {
-    expect(requiredFieldNames('custom').has('eventName')).toBe(true);
+  it('keeps the required identity, date, time, timezone, and venue for each event', () => {
+    for (const eventType of eventTypes.map(({ id }) => id)) {
+      const fields = getEditorFields(eventType);
+      const required = new Set(fields.filter((field) => field.required).map((field) => field.name));
+      const identity = eventType === 'birthday' || eventType === 'babyshower' ? ['celebrantName']
+        : eventType === 'marriage' || eventType === 'bridetobe' ? ['brideName', 'groomName']
+        : eventType === 'genderreveal' ? ['fatherName', 'motherName']
+        : eventType === 'housewarming' ? ['homeownerName'] : ['eventName'];
+      for (const name of [...identity, 'eventDate', 'eventTime', 'timezone', 'venue']) {
+        expect(required.has(name), `${eventType} requires ${name}`).toBe(true);
+      }
+    }
   });
 });

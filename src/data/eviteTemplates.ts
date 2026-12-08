@@ -200,7 +200,7 @@ function flatLayout(opts: {
  * Montserrat, matching their previews.
  *
  * Hosts can still drag every field in the editor's "Customize Design" tab.
- * The per-template FIELD lists live in eventFields.ts (TEMPLATE_FIELD_SETS).
+ * The form questions are shared by event type in eventFields.ts.
  * ======================================================================== */
 const BABY_W = 2480;
 const BABY_H = 3508;
@@ -794,7 +794,7 @@ const localEviteTemplates: EviteTemplate[] = [
   // each concept declares its own natural box via sizedLayout. Positions come
   // from diffing each {n}-preview.jpg against its {n}-blank.jpg, so every
   // value sits exactly where the designer printed it.
-  // Per-template form fields live in eventFields.ts (TEMPLATE_FIELD_SETS).
+  // The form questions are shared by event type in eventFields.ts.
   {
     id: 'baby-c1', eventType: 'babyshower', name: 'Sweet Dreams Elephant', style: 'Playful & Pink',
     previewImage: '/templates/baby shower/concepts/1-preview.jpg',
@@ -1209,9 +1209,8 @@ const localEviteTemplates: EviteTemplate[] = [
     // index.html. "Brittany Signature" is a paid font — until you drop the
     // .otf into public/fonts and add an @font-face for it, that line falls back
     // to a serif.
-    // Dynamic (from the event form): both names (brideName / groomName — this
-    // template overrides the pre-wedding form to collect both, via
-    // TEMPLATE_FIELD_OVERRIDES in eventFields.ts), weekday / day / month-year
+    // Dynamic (from the event form): both names (brideName / groomName),
+    // weekday / day / month-year
     // (eventDate), time (eventTime), and venue. Static text: AT and the two
     // address lines (the form has no address field yet).
     // ═══════════════════════════════════════════════════════════════════════
@@ -1260,7 +1259,7 @@ const localEviteTemplates: EviteTemplate[] = [
       naturalWidth: 1024,  // actual: 1023×1537 — negligible 1px diff
       naturalHeight: 1536,
       fields: [
-        { formKey: 'celebrantName', x: 512, y: 820, fontFamily: 'Great Vibes', fontSize: 130, color: '#B98A3C', align: 'center', maxWidth: 700 },
+        { formKey: 'brideName', x: 512, y: 820, fontFamily: 'Great Vibes', fontSize: 130, color: '#B98A3C', align: 'center', maxWidth: 700 },
         { formKey: 'eventDate', format: 'longDate', x: 380, y: 1030, fontFamily: 'Cormorant Garamond', fontSize: 32, color: '#6D5646', align: 'left', maxWidth: 500 },
         { formKey: 'eventTime', format: 'time12', x: 382, y: 1060, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#6D5646', align: 'left', maxWidth: 200 },
         { formKey: 'timezone',                     x: 470, y: 1060, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#6D5646', align: 'left', maxWidth: 130 },
@@ -1280,7 +1279,7 @@ const localEviteTemplates: EviteTemplate[] = [
       naturalWidth: 1024,  // actual: 1023×1537
       naturalHeight: 1536,
       fields: [
-        { formKey: 'celebrantName', x: 512, y: 840, fontFamily: 'Great Vibes', fontSize: 100, color: '#D96545', align: 'center', maxWidth: 700 },
+        { formKey: 'brideName', x: 512, y: 840, fontFamily: 'Great Vibes', fontSize: 100, color: '#D96545', align: 'center', maxWidth: 700 },
         { formKey: 'eventDate', format: 'longDate', x: 430, y: 1040, fontFamily: 'Cormorant Garamond', fontSize: 32, color: '#1F456E', align: 'left', maxWidth: 500 },
         { formKey: 'eventTime', format: 'time12', x: 432, y: 1080, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#1F456E', align: 'left', maxWidth: 200 },
         { formKey: 'timezone',                     x: 520, y: 1080, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#1F456E', align: 'left', maxWidth: 130 },
@@ -1300,7 +1299,7 @@ const localEviteTemplates: EviteTemplate[] = [
       naturalWidth: 941,   // actual: 941×1672 — taller/narrower, all coords scaled
       naturalHeight: 1672,
       fields: [
-        { formKey: 'celebrantName', x: 471, y: 750, fontFamily: 'Great Vibes', fontSize: 120, color: '#B85F6D', align: 'center', maxWidth: 643 },
+        { formKey: 'brideName', x: 471, y: 750, fontFamily: 'Great Vibes', fontSize: 120, color: '#B85F6D', align: 'center', maxWidth: 643 },
         { formKey: 'eventDate', format: 'longDate', x: 410, y: 940, fontFamily: 'Cormorant Garamond', fontSize: 32, color: '#5A3726', align: 'left', maxWidth: 460 },
         { formKey: 'eventTime', format: 'time12', x: 412, y: 975, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#5A3726', align: 'left', maxWidth: 184 },
         { formKey: 'timezone',                     x: 505, y: 975, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#5A3726', align: 'left', maxWidth: 120 },
@@ -1320,7 +1319,7 @@ const localEviteTemplates: EviteTemplate[] = [
       naturalWidth: 941,   // actual: 941×1672
       naturalHeight: 1672,
       fields: [
-        { formKey: 'celebrantName', x: 471, y: 975, fontFamily: 'Great Vibes', fontSize: 120, color: '#D67A98', align: 'center', maxWidth: 643 },
+        { formKey: 'brideName', x: 471, y: 975, fontFamily: 'Great Vibes', fontSize: 120, color: '#D67A98', align: 'center', maxWidth: 643 },
         { formKey: 'eventDate', format: 'longDate', x: 340, y: 1190, fontFamily: 'Cormorant Garamond', fontSize: 32, color: '#657D4A', align: 'left', maxWidth: 460 },
         { formKey: 'eventTime', format: 'time12', x: 342, y: 1230, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#657D4A', align: 'left', maxWidth: 184 },
         { formKey: 'timezone',                     x: 430, y: 1230, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#657D4A', align: 'left', maxWidth: 120 },
@@ -1340,7 +1339,7 @@ const localEviteTemplates: EviteTemplate[] = [
       naturalWidth: 941,   // actual: 941×1672
       naturalHeight: 1672,
       fields: [
-        { formKey: 'celebrantName', x: 471, y: 865, fontFamily: 'Great Vibes', fontSize: 70, color: '#B96A70', align: 'center', maxWidth: 643 },
+        { formKey: 'brideName', x: 471, y: 865, fontFamily: 'Great Vibes', fontSize: 70, color: '#B96A70', align: 'center', maxWidth: 643 },
         { formKey: 'eventDate', format: 'longDateDayFirst', x: 440, y: 1025, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#4F3529', align: 'left', maxWidth: 460, lineHeight: 34 },
         { formKey: 'eventTime', format: 'time12', x: 440, y: 1090, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#4F3529', align: 'left', maxWidth: 184 },
         { formKey: 'timezone',                     x: 525, y: 1090, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#4F3529', align: 'left', maxWidth: 120 },
@@ -1360,7 +1359,7 @@ const localEviteTemplates: EviteTemplate[] = [
       naturalWidth: 953,   // actual: 953×1650
       naturalHeight: 1650,
       fields: [
-        { formKey: 'celebrantName', x: 460, y: 1000, fontFamily: 'Great Vibes', fontSize: 120, color: '#D986A0', align: 'center', maxWidth: 652 },
+        { formKey: 'brideName', x: 460, y: 1000, fontFamily: 'Great Vibes', fontSize: 120, color: '#D986A0', align: 'center', maxWidth: 652 },
         { formKey: 'eventDate', format: 'longDate', x: 400, y: 1180, fontFamily: 'Cormorant Garamond', fontSize: 32, color: '#4A352C', align: 'left', maxWidth: 465 },
         { formKey: 'eventTime', format: 'time12', x: 402, y: 1220, fontFamily: 'Cormorant Garamond', fontSize: 30, color: '#4A352C', align: 'left', maxWidth: 186 },
         { formKey: 'timezone',                     x: 505, y: 1220, fontFamily: 'Cormorant Garamond', fontSize: 30, color: '#4A352C', align: 'left', maxWidth: 121 },
@@ -1380,7 +1379,7 @@ const localEviteTemplates: EviteTemplate[] = [
       naturalWidth: 941,   // actual: 941×1672 — offset layout, text sits on the right half
       naturalHeight: 1672,
       fields: [
-        { formKey: 'celebrantName', x: 570, y: 980, fontFamily: 'Great Vibes', fontSize: 120, color: '#6B0035', align: 'center', maxWidth: 625 },
+        { formKey: 'brideName', x: 570, y: 980, fontFamily: 'Great Vibes', fontSize: 120, color: '#6B0035', align: 'center', maxWidth: 625 },
         { formKey: 'eventDate', format: 'longDate', x: 570, y: 1190, fontFamily: 'Cormorant Garamond', fontSize: 32, color: '#3F2A1E', align: 'left', maxWidth: 441 },
         { formKey: 'eventTime', format: 'time12', x: 572, y: 1230, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#3F2A1E', align: 'left', maxWidth: 184 },
         { formKey: 'timezone',                     x: 660, y: 1230, fontFamily: 'Cormorant Garamond', fontSize: 26, color: '#3F2A1E', align: 'left', maxWidth: 120 },

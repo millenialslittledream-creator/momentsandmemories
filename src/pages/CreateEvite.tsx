@@ -333,23 +333,15 @@ export default function CreateEvite() {
     return variantTemplates.findIndex((t) => t.id === selectedTemplateId);
   }, [variantTemplates, selectedTemplateId]);
 
-  // When working with an uploaded template, the editor form should ask for
-  // the SAME fields a stock template of that event-type would ask for — so a
-  // birthday upload still asks for celebrant name, a baby shower still asks
-  // for parent + baby gender, etc. The image is the only thing that changed.
+  // Stock designs and uploads share the same questions for their event type.
   const currentEventType: EventType | null = uploadedTemplate || activeFilter === 'custom'
     ? activeFilter
     : selectedTemplate?.eventType ?? null;
 
   const editorFields: EventField[] = useMemo(() => {
     if (!currentEventType) return [];
-    // Some templates override the default fields (e.g. the pre-wedding
-    // "Champagne Toast" collects bride + groom names instead of one celebrant).
-    const templateId = selectedTemplate?.eventType === currentEventType
-      ? selectedTemplate.id
-      : undefined;
-    return getEditorFields(currentEventType, templateId);
-  }, [currentEventType, selectedTemplate]);
+    return getEditorFields(currentEventType);
+  }, [currentEventType]);
 
   const supportsMultipleEvents = !!currentEventType && SUPPORTS_MULTI_EVENTS.includes(currentEventType);
   const filledSlots = useMemo(
@@ -2755,6 +2747,9 @@ export default function CreateEvite() {
                 </div>
               ) : (
               <div data-lenis-prevent className="flex-1 min-h-0 overflow-y-auto scrollbar-subtle px-6 md:px-8 pt-6 pb-5">
+                <p className="mb-5 font-display text-[10px] leading-relaxed text-[#b2c3b1]/75">
+                  All details are saved with your event. Each design prints only the details that fit its card.
+                </p>
                 {/* Editor fields — 2-column grid. Venue + textareas span full width. */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-5">
                   {(() => {

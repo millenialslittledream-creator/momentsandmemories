@@ -417,11 +417,17 @@ export default function TemplateRenderer({
 
   const fieldNodes = useMemo(() => {
     if (!layout) return null;
+    // Older pre-wedding evites saved the honoree under celebrantName. Their
+    // legacy cards now read brideName from the shared event form, so preserve
+    // the printed name when rendering an already published evite.
+    const displayData = template.eventType === 'bridetobe' && !formData.brideName && formData.celebrantName
+      ? { ...formData, brideName: formData.celebrantName }
+      : formData;
     return layout.fields.map((field, idx) => {
       const overrideKey = field.formKey ?? `field-${idx}`;
       const override = overrides?.[overrideKey];
       const effectiveField = override ? { ...field, ...override } : field;
-      const text = formatFieldValue(effectiveField, formData);
+      const text = formatFieldValue(effectiveField, displayData);
       if (!text && !effectiveField.iconBefore) return null;
       const key = field.formKey || field.text || `field-${idx}`;
       const baseStyle = fieldStyle(effectiveField, layout.naturalWidth, layout.naturalHeight, text);
@@ -467,7 +473,7 @@ export default function TemplateRenderer({
         </div>
       );
     });
-  }, [layout, formData, overrides, interactive, selectedKey, beginDrag, onDragMove, endDrag, onSelectField, fontRevision]);
+  }, [layout, formData, template.eventType, overrides, interactive, selectedKey, beginDrag, onDragMove, endDrag, onSelectField, fontRevision]);
 
   // Dynamic events list. Row 0 is ALWAYS the main event (sourced from
   // the main form's eventDate / eventTime / timezone / venue, with its
